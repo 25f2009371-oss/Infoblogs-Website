@@ -1,30 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { mockBlogs } from "../data/mockBlogs";
-
-const BLOGS_PER_PAGE = 2;
+import axiosClient from "../api/axiosClient";
 
 export default function Home() {
+  const [blogs, setBlogs] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
 
-  const filtered = mockBlogs.filter(
-    (b) =>
-      b.title.toLowerCase().includes(search.toLowerCase()) ||
-      b.author_name.toLowerCase().includes(search.toLowerCase()) ||
-      b.tag.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / BLOGS_PER_PAGE));
-  const paginated = filtered.slice(
-    (page - 1) * BLOGS_PER_PAGE,
-    page * BLOGS_PER_PAGE
-  );
-
-  const handleSearch = (e) => {
-    setSearch(e.target.value);
-    setPage(1);
-  };
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        setLoading(true);
+        const res = await axiosClient.get(`/blogs?search=${search}&page=${page}`);
+        setBlogs(res.data.blogs || res.data || []);
+      } catch (err) {
+        // Backend /api/blogs route not connected yet
+        setBlogs([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs();
+  }, [search, page]);
 
   return (
     <div className="container py-4">
@@ -39,28 +37,35 @@ export default function Home() {
           style={{ minWidth: "260px" }}
           placeholder="Search by title, author, or tag..."
           value={search}
-          onChange={handleSearch}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
         />
       </div>
 
-      {paginated.length === 0 ? (
-        <div className="alert alert-secondary">No blogs match your search.</div>
+      {loading ? (
+        <p className="text-muted">Loading blogs...</p>
+      ) : blogs.length === 0 ? (
+        <div className="alert alert-info">
+          No blogs yet. Connect your Express <code>/api/blogs</code> route or publish a blog to see posts here.
+        </div>
       ) : (
         <div className="row g-4">
-          {paginated.map((blog) => (
+          {blogs.map((blog) => (
             <div className="col-md-6" key={blog.id}>
               <div className="card h-100 shadow-sm border-0">
                 <div className="card-body d-flex flex-column">
                   <span className="badge bg-primary align-self-start mb-2">
-                    {blog.tag}
+                    {blog.tag || "General"}
                   </span>
                   <h5 className="card-title fw-bold">{blog.title}</h5>
                   <p className="card-text text-muted flex-grow-1">
-                    {blog.content.slice(0, 120)}...
+                    {blog.content?.slice(0, 120)}...
                   </p>
                   <div className="d-flex justify-content-between align-items-center mt-3">
                     <small className="text-secondary">
-                      By <strong>{blog.author_name}</strong> · {blog.created_at}
+                      By <strong>{blog.author_name || "Author"}</strong>
                     </small>
                     <Link
                       to={`/blogs/${blog.id}`}
@@ -75,32 +80,6 @@ export default function Home() {
           ))}
         </div>
       )}
-
-      {/* Pagination */}
-      <nav className="mt-4 d-flex justify-content-center">
-        <ul className="pagination">
-          <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
-            <button className="page-link" onClick={() => setPage(page - 1)}>
-              Previous
-            </button>
-          </li>
-          {Array.from({ length: totalPages }, (_, i) => (
-            <li
-              key={i + 1}
-              className={`page-item ${page === i + 1 ? "active" : ""}`}
-            >
-              <button className="page-link" onClick={() => setPage(i + 1)}>
-                {i + 1}
-              </button>
-            </li>
-          ))}
-          <li className={`page-item ${page === totalPages ? "disabled" : ""}`}>
-            <button className="page-link" onClick={() => setPage(page + 1)}>
-              Next
-            </button>
-          </li>
-        </ul>
-      </nav>
     </div>
   );
 }
