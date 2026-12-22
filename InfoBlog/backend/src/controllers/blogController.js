@@ -1,6 +1,5 @@
 const pool = require('../config/db');
 
-// GET /api/blogs?search=&page=1
 exports.getBlogs = async (req, res) => {
   try {
     const search = req.query.search || '';
@@ -15,11 +14,11 @@ exports.getBlogs = async (req, res) => {
         b.content,
         b.tag,
         b.author_id,
-        u.name AS author_name,
+        u.username AS author_name,
         b.created_at
       FROM blogs b
       LEFT JOIN users u ON b.author_id = u.id
-      WHERE b.title ILIKE $1 OR b.tag ILIKE $1 OR u.name ILIKE $1
+      WHERE b.title ILIKE $1 OR b.tag ILIKE $1 OR u.username ILIKE $1
       ORDER BY b.created_at DESC
       LIMIT $2 OFFSET $3
     `;

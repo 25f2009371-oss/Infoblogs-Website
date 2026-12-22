@@ -30,14 +30,14 @@ export default function Login() {
               type="email"
               className="form-control"
               required
-              placeholder="ayush@example.com"
+              placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="mb-3">
             <label className="form-label">Password</label>
-            <input type="password" className="form-control" required placeholder="••••••••" />
+            <input type="password" className="form-control" required placeholder="Enter your password" />
           </div>
           <div className="mb-3">
             <label className="form-label">Test as Role (mock mode)</label>

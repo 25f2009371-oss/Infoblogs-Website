@@ -31,7 +31,7 @@ export default function Register() {
               type="text"
               className="form-control"
               required
-              placeholder="Ayush Karn"
+              placeholder="Enter your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -42,14 +42,14 @@ export default function Register() {
               type="email"
               className="form-control"
               required
-              placeholder="ayush@example.com"
+              placeholder="Enter your email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="mb-3">
             <label className="form-label">Password</label>
-            <input type="password" className="form-control" required placeholder="••••••••" />
+            <input type="password" className="form-control" required placeholder="Enter your password" />
           </div>
           <div className="mb-3">
             <label className="form-label">Select Role</label>
