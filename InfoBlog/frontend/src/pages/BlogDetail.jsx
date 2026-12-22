@@ -10,8 +10,7 @@ export default function BlogDetail() {
 
   const blog = mockBlogs.find((b) => b.id === Number(id));
   const [comments, setComments] = useState([
-    { id: 1, user: "Riya", text: "Great explanation of RBAC!" },
-  ]);
+    { id: 1, user: "Riya", text: "Nice!" },]);
   const [newComment, setNewComment] = useState("");
 
   if (!blog) {
@@ -66,8 +65,6 @@ export default function BlogDetail() {
           </div>
         )}
       </div>
-
-      {/* Comments Section */}
       <div className="card shadow-sm border-0 p-4">
         <h5 className="fw-bold mb-3">Comments ({comments.length})</h5>
 
@@ -89,7 +86,6 @@ export default function BlogDetail() {
             <Link to="/login">Login</Link> to add a comment.
           </p>
         )}
-
         {comments.map((c) => (
           <div key={c.id} className="border-bottom pb-2 mb-2">
             <strong className="small">{c.user}</strong>

@@ -25,7 +25,7 @@ export const mockBlogs = [
     content:
       "Relational tables for users, blogs, and comments with foreign keys and ON DELETE CASCADE keep your data consistent and make joins fast for pagination and search.",
     author_id: 102,
-    author_name: "Riya Sharma",
+    author_name: "Riya",
     tag: "Database",
     created_at: "2026-12-20",
   },
@@ -35,7 +35,7 @@ export const mockBlogs = [
     content:
       "Bootstrap's grid system, cards, badges, and utility classes let you build a responsive frontend quickly so you can spend more time on API logic and database design.",
     author_id: 102,
-    author_name: "Riya Sharma",
+    author_name: "Riya",
     tag: "Frontend",
     created_at: "2026-12-21",
   },
